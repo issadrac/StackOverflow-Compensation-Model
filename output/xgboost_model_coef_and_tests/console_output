@@ -1,0 +1,82 @@
+Log R-squared: 0.44469411979454676
+Log MAE: 0.3074019035159549
+Log RMSE: 0.4117683554702863
+Salary MAE: 48391.43337438498
+
+========== XGBOOST DIAGNOSTICS ==========
+Training observations: 14704
+Testing observations: 2135
+
+--- Log Scale ---
+R-squared: 0.4447
+Baseline MAE: 0.4104
+Model MAE: 0.3074
+MAE Improvement: 25.10%
+Baseline RMSE: 0.5587
+Model RMSE: 0.4118
+RMSE Improvement: 26.30%
+
+--- Original Scale (USD) ---
+R-squared: 0.3303
+Baseline MAE: $62,097.42
+Model MAE: $48,391.43
+Baseline RMSE: $95,256.17
+Model RMSE: $77,534.42
+Median Absolute Percentage Error: 23.54%
+Within 50%: 80.98%
+
+========== LARGEST ABSOLUTE ERRORS ==========
+       actual_log_salary  predicted_log_salary  residual  absolute_error  actual_salary  predicted_salary  percentage_error
+21792           9.906797             11.922571 -2.015774        2.015774   20065.302428     150627.406250        650.685950
+23058           9.806719             11.799994 -1.993275        1.993275   18154.321244     133250.484375        633.987697
+21594          10.081143             11.953966 -1.872824        1.872824   23887.264795     155431.390625        550.687268
+23818          10.445773             12.181561 -1.735789        1.735789   34397.661305     195156.359375        467.353570
+24038          13.769981             12.051286  1.718695        1.718695  955490.591797     171318.546875         82.070096
+23389          10.081143             11.762547 -1.681404        1.681404   23887.264795     128352.898438        437.327733
+23198          10.575823             12.136493 -1.560670        1.560670   39175.114264     186556.109375        376.210760
+22112          13.664621             12.122417  1.542203        1.542203  859941.532617     183948.671875         78.609165
+22669          10.081143             11.600581 -1.519439        1.519439   23887.264795     109160.218750        356.980821
+22106          10.263457             11.764476 -1.501019        1.501019   28664.717754     128600.765625        348.637823
+22143          13.692020             12.206434  1.485586        1.485586  883828.797412     200071.328125         77.363113
+23992          12.383690             10.904292  1.479398        1.479398  238872.647949      54408.394531         77.222844
+22900          10.551131             12.024590 -1.473459        1.473459   38219.623672     166805.468750        336.439328
+22459          10.296246             11.759562 -1.463317        1.463317   29620.208346     127970.453125        332.037654
+21762          13.482300             12.033435  1.448865        1.448865  716617.943848     168287.468750         76.516431
+21830          10.956587              9.536159  1.420428        1.420428   57329.435508      13850.634766         75.840274
+23457          13.299978             11.884219  1.415759        1.415759  597181.619873     144959.875000         75.725999
+23238          10.263457             11.661979 -1.398522        1.398522   28664.717754     116072.476562        304.931517
+22407          13.455271             12.069749  1.385522        1.385522  697508.132012     174511.015625         74.980791
+22961          10.120362             11.502486 -1.382125        1.382125   24842.755387      98960.507812        298.347552
+21722          10.499839             11.879614 -1.379775        1.379775   36308.642488     144293.828125        297.409042
+21742          13.125625             11.760318  1.365307        1.365307  501632.560693     128067.148438         74.469929
+22706           9.529526             10.878205 -1.348679        1.348679   13759.064522      53007.378906        285.254236
+23080          10.774269             12.120935 -1.346667        1.346667   47774.529590     183676.250000        284.464801
+21501          13.076835             11.783116  1.293719        1.293719  477745.295898     131020.453125         72.575250
+
+========== TOP XGBOOST FEATURE IMPORTANCE ==========
+                                                                                  feature  importance
+                                                   categorical__Industry_Higher Education    0.064404
+                                                categorical__DevType_System administrator    0.051444
+                                                             categorical__DevType_Student    0.043261
+                                                 categorical__DevType_Academic researcher    0.041983
+                                                         categorical__Age_18-24 years old    0.039911
+                                categorical__DevType_Senior Executive (C-Suite, VP, etc.)    0.038007
+                                            categorical__DevType_Data or business analyst    0.036952
+                                                 categorical__DevType_Engineering manager    0.032497
+                                            categorical__OrgSize_10,000 or more employees    0.028449
+                                                 categorical__DevType_Developer, back-end    0.025492
+                                                      categorical__Industry_Manufacturing    0.025167
+                                       categorical__DevType_Cloud infrastructure engineer    0.022399
+                  categorical__OrgSize_Just me - I am a freelancer, sole proprietor, etc.    0.021909
+categorical__Industry_Information Services, IT, Software Development, or other Technology    0.021549
+                                                                         numeric__WorkExp    0.020272
+                                              categorical__OrgSize_Less than 20 employees    0.019994
+                                               categorical__Industry_Software development    0.017715
+                                                            categorical__Industry_Fintech    0.017244
+                                                    categorical__EdLevel_Associate degree    0.016152
+                                                         categorical__Industry_Government    0.015926
+                                      categorical__Industry_Media or advertising services    0.015357
+                                         categorical__Industry_Banking/financial services    0.015052
+                                               categorical__DevType_Developer, QA or test    0.014527
+                       categorical__DevType_Developer, desktop or enterprise applications    0.014434
+                                                 categorical__EdLevel_Professional degree    0.013223
