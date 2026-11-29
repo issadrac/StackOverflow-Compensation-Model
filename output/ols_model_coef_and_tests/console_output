@@ -1,0 +1,288 @@
+                                     OLS Regression Results
+================================================================================================
+Dep. Variable:     np.log(ConvertedCompYearlyInflation)   R-squared:                       0.338
+Model:                                              OLS   Adj. R-squared:                  0.336
+Method:                                   Least Squares   F-statistic:                     140.4
+Date:                                  Sun, 29 Nov 2026   Prob (F-statistic):               0.00
+Time:                                          15:40:18   Log-Likelihood:                -8984.1
+No. Observations:                                 16839   AIC:                         1.807e+04
+Df Residuals:                                     16790   BIC:                         1.844e+04
+Df Model:                                            48
+Covariance Type:                                    HC3
+====================================================================================================================================
+                                                                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                           10.9200      0.043    254.395      0.000      10.836      11.004
+C(Age)[T.25-34 years old]                                            0.2880      0.015     19.313      0.000       0.259       0.317
+C(Age)[T.35-44 years old]                                            0.2957      0.017     17.506      0.000       0.263       0.329
+C(Age)[T.45-54 years old]                                            0.1237      0.022      5.714      0.000       0.081       0.166
+C(Age)[T.55-64 years old]                                           -0.0833      0.027     -3.058      0.002      -0.137      -0.030
+C(Age)[T.65 years or older]                                         -0.3011      0.040     -7.573      0.000      -0.379      -0.223
+C(Age)[T.Prefer not to say]                                          0.1857      0.107      1.731      0.083      -0.025       0.396
+C(DevType)[T.Cloud infrastructure engineer]                          0.8867      0.043     20.478      0.000       0.802       0.972
+C(DevType)[T.Data engineer]                                          0.7061      0.041     17.247      0.000       0.626       0.786
+C(DevType)[T.Data or business analyst]                               0.2539      0.048      5.337      0.000       0.161       0.347
+C(DevType)[T.Data scientist or machine learning specialist]          0.6944      0.042     16.524      0.000       0.612       0.777
+C(DevType)[T.Database administrator]                                 0.4761      0.066      7.171      0.000       0.346       0.606
+C(DevType)[T.Designer]                                               0.5356      0.110      4.885      0.000       0.321       0.750
+C(DevType)[T.DevOps specialist]                                      0.7244      0.041     17.529      0.000       0.643       0.805
+C(DevType)[T.Developer, QA or test]                                  0.5195      0.046     11.312      0.000       0.430       0.610
+C(DevType)[T.Developer, back-end]                                    0.8328      0.037     22.352      0.000       0.760       0.906
+C(DevType)[T.Developer, desktop or enterprise applications]          0.5733      0.039     14.803      0.000       0.497       0.649
+C(DevType)[T.Developer, embedded applications or devices]            0.6907      0.040     17.388      0.000       0.613       0.769
+C(DevType)[T.Developer, front-end]                                   0.6707      0.039     17.163      0.000       0.594       0.747
+C(DevType)[T.Developer, full-stack]                                  0.6403      0.037     17.378      0.000       0.568       0.712
+C(DevType)[T.Developer, game or graphics]                            0.7225      0.057     12.699      0.000       0.611       0.834
+C(DevType)[T.Developer, mobile]                                      0.8461      0.042     20.207      0.000       0.764       0.928
+C(DevType)[T.Engineering manager]                                    0.9080      0.039     23.219      0.000       0.831       0.985
+C(DevType)[T.Other]                                                  0.5818      0.043     13.533      0.000       0.498       0.666
+C(DevType)[T.Product manager]                                        0.8465      0.070     12.130      0.000       0.710       0.983
+C(DevType)[T.Project manager]                                        0.6360      0.064      9.981      0.000       0.511       0.761
+C(DevType)[T.Scientist]                                              0.5339      0.051     10.417      0.000       0.433       0.634
+C(DevType)[T.Security professional]                                  0.8085      0.053     15.356      0.000       0.705       0.912
+C(DevType)[T.Senior Executive (C-Suite, VP, etc.)]                   1.0762      0.046     23.204      0.000       0.985       1.167
+C(DevType)[T.Student]                                               -0.3649      0.106     -3.427      0.001      -0.574      -0.156
+C(DevType)[T.System administrator]                                   0.2470      0.049      5.042      0.000       0.151       0.343
+C(EdLevel)[T.Bachelor's degree]                                      0.1688      0.016     10.872      0.000       0.138       0.199
+C(EdLevel)[T.Master's degree]                                        0.2245      0.017     13.402      0.000       0.192       0.257
+C(EdLevel)[T.Other]                                                  0.0357      0.085      0.418      0.676      -0.131       0.203
+C(EdLevel)[T.Primary/elementary school]                              0.2240      0.080      2.785      0.005       0.066       0.382
+C(EdLevel)[T.Professional degree]                                    0.3721      0.026     14.525      0.000       0.322       0.422
+C(EdLevel)[T.Secondary school]                                       0.0369      0.031      1.193      0.233      -0.024       0.098
+C(EdLevel)[T.Some college]                                           0.0804      0.018      4.394      0.000       0.045       0.116
+C(OrgSize)[T.10,000 or more employees]                               0.1130      0.011      9.912      0.000       0.091       0.135
+C(OrgSize)[T.100 to 499 employees]                                  -0.0761      0.011     -7.218      0.000      -0.097      -0.055
+C(OrgSize)[T.20 to 99 employees]                                    -0.1464      0.011    -13.270      0.000      -0.168      -0.125
+C(OrgSize)[T.5,000 to 9,999 employees]                               0.0270      0.016      1.673      0.094      -0.005       0.059
+C(OrgSize)[T.500 to 999 employees]                                  -0.0656      0.014     -4.759      0.000      -0.093      -0.039
+C(OrgSize)[T.I don’t know]                                          -0.1966      0.024     -8.303      0.000      -0.243      -0.150
+C(OrgSize)[T.Just me - I am a freelancer, sole proprietor, etc.]    -0.4098      0.046     -8.817      0.000      -0.501      -0.319
+C(OrgSize)[T.Less than 20 employees]                                -0.2499      0.014    -18.310      0.000      -0.277      -0.223
+WorkExp                                                              0.0192      0.001     29.085      0.000       0.018       0.020
+AISelect                                                             0.0649      0.007      9.265      0.000       0.051       0.079
+Year                                                                -0.0476      0.003    -14.560      0.000      -0.054      -0.041
+==============================================================================
+Omnibus:                      656.079   Durbin-Watson:                   1.974
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):             1665.482
+Skew:                           0.194   Prob(JB):                         0.00
+Kurtosis:                       4.491   Cond. No.                         487.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+--- Log Scale ---
+R-Squared: 0.3680
+Baseline MAE: 0.4104
+Model MAE: 0.3331
+MAE Improvement: 18.83%
+
+Baseline RMSE: 0.5587
+Model RMSE: 0.4393
+RMSE Improvement: 21.37%
+
+--- Original Scale (USD) ---
+R-Squared: 0.2162
+Baseline MAE: $62,097.41
+Model MAE: $52,150.73
+MAE Improvement: 16.02%
+
+Baseline RMSE: $95,256.19
+Model RMSE: $83,877.54
+RMSE Improvement: 11.95%
+
+Median Absolute Percentage Error: 25.45%
+Within 50%: 79.77%
+========== BASIC DIAGNOSTICS ==========
+Observations: 16839
+Design matrix columns: 49
+Matrix rank: 49
+Condition number: 487.49454290969464
+R-squared: 0.33751802007841447
+Adjusted R-squared: 0.33562408708042546
+AIC: 18066.155196692296
+BIC: 18444.9963889692
+
+========== INDIVIDUAL VIF VALUES ==========
+                                                          column       VIF
+                             C(DevType)[T.Developer, full-stack] 20.780045
+                               C(DevType)[T.Developer, back-end] 12.700549
+                                 C(EdLevel)[T.Bachelor's degree]  6.047794
+                                       C(Age)[T.35-44 years old]  5.442790
+                                       C(Age)[T.45-54 years old]  5.183384
+     C(DevType)[T.Developer, desktop or enterprise applications]  5.036640
+                              C(DevType)[T.Developer, front-end]  4.890441
+                                       C(Age)[T.55-64 years old]  4.507276
+                               C(DevType)[T.Engineering manager]  4.423605
+                                   C(EdLevel)[T.Master's degree]  4.398237
+                                                         WorkExp  4.338844
+                                       C(Age)[T.25-34 years old]  4.297744
+       C(DevType)[T.Developer, embedded applications or devices]  3.891670
+                                             C(DevType)[T.Other]  3.684065
+                                      C(EdLevel)[T.Some college]  3.251483
+                                 C(DevType)[T.Developer, mobile]  3.135617
+                                     C(DevType)[T.Data engineer]  3.028489
+                                 C(DevType)[T.DevOps specialist]  2.883701
+     C(DevType)[T.Data scientist or machine learning specialist]  2.554684
+                     C(DevType)[T.Cloud infrastructure engineer]  2.525940
+              C(DevType)[T.Senior Executive (C-Suite, VP, etc.)]  2.495626
+                                     C(Age)[T.65 years or older]  2.245763
+                               C(EdLevel)[T.Professional degree]  2.204598
+                          C(OrgSize)[T.10,000 or more employees]  2.023735
+                              C(OrgSize)[T.100 to 499 employees]  1.968878
+                          C(DevType)[T.Data or business analyst]  1.913045
+                                C(OrgSize)[T.20 to 99 employees]  1.873950
+                              C(DevType)[T.System administrator]  1.770316
+                             C(DevType)[T.Security professional]  1.755402
+                            C(OrgSize)[T.Less than 20 employees]  1.682781
+                             C(DevType)[T.Developer, QA or test]  1.681483
+                       C(DevType)[T.Developer, game or graphics]  1.674708
+                                         C(DevType)[T.Scientist]  1.652111
+                                  C(EdLevel)[T.Secondary school]  1.472407
+                              C(OrgSize)[T.500 to 999 employees]  1.442393
+                                   C(DevType)[T.Product manager]  1.394980
+                          C(OrgSize)[T.5,000 to 9,999 employees]  1.359349
+                            C(DevType)[T.Database administrator]  1.351482
+                                   C(DevType)[T.Project manager]  1.304064
+                                           C(DevType)[T.Student]  1.275641
+                                                            Year  1.203329
+                                                        AISelect  1.173236
+                                          C(DevType)[T.Designer]  1.153697
+C(OrgSize)[T.Just me - I am a freelancer, sole proprietor, etc.]  1.128164
+                                      C(OrgSize)[T.I don’t know]  1.114898
+                         C(EdLevel)[T.Primary/elementary school]  1.059290
+                                             C(EdLevel)[T.Other]  1.054402
+                                     C(Age)[T.Prefer not to say]  1.028036
+
+========== TERM-LEVEL VIF VALUES ==========
+      term  maximum_VIF  average_VIF  number_of_columns
+C(DevType)    20.780045     3.706583                 24
+C(EdLevel)     6.047794     2.784030                  7
+    C(Age)     5.442790     3.784165                  6
+   WorkExp     4.338844     4.338844                  1
+C(OrgSize)     2.023735     1.574268                  8
+      Year     1.203329     1.203329                  1
+  AISelect     1.173236     1.173236                  1
+
+========== INFLUENTIAL OBSERVATIONS ==========
+Cook's distance cutoff: 0.00023754379713759725
+High-leverage cutoff: 0.0058198230298711325
+          fitted  residual  studentized_residual  leverage  cooks_distance
+12056  11.937418  1.847495              4.473932  0.000967        0.000395
+17023  12.202513  1.836141              4.446341  0.000924        0.000373
+18853  11.735504 -1.832016             -4.441246  0.003124        0.001261
+19600  11.986490  1.829021              4.429534  0.001119        0.000449
+12148  11.752479 -1.823019             -4.414970  0.001107        0.000441
+8541   12.050234  1.800114              4.413387  0.025351        0.010339
+16403  11.666160  1.818648              4.410385  0.003823        0.001523
+4976   12.063623  1.806928              4.385929  0.005624        0.002220
+17174  11.789286  1.803081              4.368845  0.002094        0.000818
+18819  11.416566 -1.800760             -4.361752  0.001422        0.000553
+1630   12.079199  1.791352              4.344689  0.004051        0.001567
+16173  12.127225 -1.792300             -4.339786  0.000743        0.000286
+1853   11.737830 -1.779302             -4.309067  0.001093        0.000415
+1385   11.873121  1.774287              4.301990  0.003445        0.001306
+11734  11.888669  1.758738              4.260692  0.001762        0.000654
+10367  11.810076 -1.756238             -4.253998  0.001462        0.000541
+3601   11.947000  1.700407              4.185749  0.033167        0.012266
+20866  12.098169 -1.724678             -4.179328  0.002311        0.000826
+20699  11.811296  1.716533              4.163791  0.004323        0.001536
+13782  12.311673  1.712132              4.152588  0.004070        0.001438
+4368   12.423135  1.709780              4.148442  0.004818        0.001700
+4953   12.344359  1.708514              4.140544  0.002497        0.000876
+23546  11.605282 -1.698535             -4.115538  0.002098        0.000727
+10423  12.354988  1.697884              4.111470  0.000888        0.000307
+18606  12.113288  1.682020              4.072573  0.000652        0.000221
+
+
+           ID  Year              Age                   OrgSize  WorkExp                                        DevType  ConvertedCompYearly  ConvertedCompYearlyInflation
+12056  401167  2024  25-34 years old  1,000 to 4,999 employees     3.00                            Developer, back-end            945000.00                     969865.49
+17023  467397  2025  35-44 years old  10,000 or more employees    13.00                            Developer, back-end           1250000.00                    1250000.00
+18853  483259  2025  55-64 years old        20 to 99 employees    35.00                                          Other             20000.00                      20000.00
+19600  492321  2025  35-44 years old  10,000 or more employees    13.00                          Developer, full-stack           1000000.00                    1000000.00
+12148  401665  2024  25-34 years old    Less than 20 employees     3.00                            Developer, back-end             20000.00                      20526.25
+8541   371381  2023  25-34 years old      500 to 999 employees    12.00                           Developer, front-end            980000.00                    1035451.49
+16403  440262  2024  55-64 years old  10,000 or more employees    20.00                                          Other            700000.00                     718418.88
+4976   344680  2023  25-34 years old  10,000 or more employees     4.00                              Developer, mobile           1000000.00                    1056583.15
+17174  468007  2025  25-34 years old  1,000 to 4,999 employees     5.00  Developer, desktop or enterprise applications            800000.00                     800000.00
+18819  482998  2025  25-34 years old    Less than 20 employees     6.00                          Developer, full-stack             15000.00                      15000.00
+1630   323044  2023  35-44 years old    Less than 20 employees    23.00                                          Other           1000000.00                    1056583.15
+16173  438218  2024  25-34 years old  10,000 or more employees     7.00                            Developer, back-end             30000.00                      30789.38
+1853   333848  2023  25-34 years old        20 to 99 employees     9.00                          Developer, full-stack             20000.00                      21131.66
+1385   318557  2023  25-34 years old      100 to 499 employees     8.00                              DevOps specialist            800000.00                     845266.52
+11734  398793  2023  25-34 years old      500 to 999 employees     6.00                            Developer, back-end            800000.00                     845266.52
+10367  385311  2023  18-24 years old  10,000 or more employees     3.00                            Developer, back-end             22000.00                      23244.83
+3601   339534  2023  55-64 years old      100 to 499 employees    37.00                    Developer, game or graphics            800000.00                     845266.52
+20866  505836  2025  25-34 years old      100 to 499 employees    11.00                            Engineering manager             32000.00                      32000.00
+20699  504906  2025  35-44 years old              I don’t know    20.00                          Developer, full-stack            750000.00                     750000.00
+13782  418479  2024  45-54 years old        20 to 99 employees    26.00           Senior Executive (C-Suite, VP, etc.)           1200000.00                    1231575.22
+4368   342200  2023  35-44 years old      100 to 499 employees    26.00  Data scientist or machine learning specialist           1300000.00                    1373558.10
+4953   344617  2023  35-44 years old  1,000 to 4,999 employees    22.00                            Engineering manager           1200000.00                    1267899.78
+23546  536852  2026  18-24 years old  10,000 or more employees     1.00                            Developer, back-end             21000.00                      20065.30
+10423  385548  2023  25-34 years old  10,000 or more employees    13.00                            Developer, back-end           1200000.00                    1267899.78
+18606  481420  2025  35-44 years old  10,000 or more employees    15.00                          Developer, full-stack            980000.00                     980000.00
+
+========== BREUSCH-PAGAN TEST ==========
+{'LM statistic': np.float64(808.1682820289466), 'LM p-value': np.float64(1.1755117630168886e-138), 'F statistic': np.float64(17.634177395870072), 'F p-value': np.float64(1.6845573642489042e-142)}
+
+========== DURBIN-WATSON ==========
+1.9744272453349403
+                                                            term  original_p  adjusted_p  significant_after_fdr
+                                       C(Age)[T.25-34 years old]        0.00        0.00                   True
+                                       C(Age)[T.35-44 years old]        0.00        0.00                   True
+                                       C(Age)[T.45-54 years old]        0.00        0.00                   True
+                                       C(Age)[T.55-64 years old]        0.00        0.00                   True
+                                     C(Age)[T.65 years or older]        0.00        0.00                   True
+                                     C(Age)[T.Prefer not to say]        0.08        0.09                  False
+                     C(DevType)[T.Cloud infrastructure engineer]        0.00        0.00                   True
+                                     C(DevType)[T.Data engineer]        0.00        0.00                   True
+                          C(DevType)[T.Data or business analyst]        0.00        0.00                   True
+     C(DevType)[T.Data scientist or machine learning specialist]        0.00        0.00                   True
+                            C(DevType)[T.Database administrator]        0.00        0.00                   True
+                                          C(DevType)[T.Designer]        0.00        0.00                   True
+                                 C(DevType)[T.DevOps specialist]        0.00        0.00                   True
+                             C(DevType)[T.Developer, QA or test]        0.00        0.00                   True
+                               C(DevType)[T.Developer, back-end]        0.00        0.00                   True
+     C(DevType)[T.Developer, desktop or enterprise applications]        0.00        0.00                   True
+       C(DevType)[T.Developer, embedded applications or devices]        0.00        0.00                   True
+                              C(DevType)[T.Developer, front-end]        0.00        0.00                   True
+                             C(DevType)[T.Developer, full-stack]        0.00        0.00                   True
+                       C(DevType)[T.Developer, game or graphics]        0.00        0.00                   True
+                                 C(DevType)[T.Developer, mobile]        0.00        0.00                   True
+                               C(DevType)[T.Engineering manager]        0.00        0.00                   True
+                                             C(DevType)[T.Other]        0.00        0.00                   True
+                                   C(DevType)[T.Product manager]        0.00        0.00                   True
+                                   C(DevType)[T.Project manager]        0.00        0.00                   True
+                                         C(DevType)[T.Scientist]        0.00        0.00                   True
+                             C(DevType)[T.Security professional]        0.00        0.00                   True
+              C(DevType)[T.Senior Executive (C-Suite, VP, etc.)]        0.00        0.00                   True
+                                           C(DevType)[T.Student]        0.00        0.00                   True
+                              C(DevType)[T.System administrator]        0.00        0.00                   True
+                                 C(EdLevel)[T.Bachelor's degree]        0.00        0.00                   True
+                                   C(EdLevel)[T.Master's degree]        0.00        0.00                   True
+                                             C(EdLevel)[T.Other]        0.68        0.68                  False
+                         C(EdLevel)[T.Primary/elementary school]        0.01        0.01                   True
+                               C(EdLevel)[T.Professional degree]        0.00        0.00                   True
+                                  C(EdLevel)[T.Secondary school]        0.23        0.24                  False
+                                      C(EdLevel)[T.Some college]        0.00        0.00                   True
+                          C(OrgSize)[T.10,000 or more employees]        0.00        0.00                   True
+                              C(OrgSize)[T.100 to 499 employees]        0.00        0.00                   True
+                                C(OrgSize)[T.20 to 99 employees]        0.00        0.00                   True
+                          C(OrgSize)[T.5,000 to 9,999 employees]        0.09        0.10                  False
+                              C(OrgSize)[T.500 to 999 employees]        0.00        0.00                   True
+                                      C(OrgSize)[T.I don’t know]        0.00        0.00                   True
+C(OrgSize)[T.Just me - I am a freelancer, sole proprietor, etc.]        0.00        0.00                   True
+                            C(OrgSize)[T.Less than 20 employees]        0.00        0.00                   True
+                                                         WorkExp        0.00        0.00                   True
+                                                        AISelect        0.00        0.00                   True
+                                                            Year        0.00        0.00                   True
+Index(['statistic', 'pvalue', 'df_constraint'], dtype='str')
+      term  statistic  original_p  df_constraint  adjusted_p  significant_after_fdr
+ Intercept   64716.60        0.00              1        0.00                   True
+    C(Age)    1201.69        0.00              6        0.00                   True
+C(DevType)    2011.79        0.00             24        0.00                   True
+C(EdLevel)     360.77        0.00              7        0.00                   True
+C(OrgSize)    1165.67        0.00              8        0.00                   True
+   WorkExp     845.93        0.00              1        0.00                   True
+  AISelect      85.84        0.00              1        0.00                   True
+      Year     212.00        0.00              1        0.00                   True
