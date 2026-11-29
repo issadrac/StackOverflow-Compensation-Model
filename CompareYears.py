@@ -612,3 +612,230 @@ def AI_Tests(df, model, print_influential_instance_results=False, original_mean 
     joint_results["significant_after_fdr"] = reject
     
     print(joint_results.to_string(index=False))
+
+
+def XGBoost_Tests(
+    pipeline,
+    X_train,
+    y_train,
+    X_test,
+    y_test,
+    test_index=None,
+    PRINT=True,
+    PLOT=True,
+    save_prefix=None
+):
+    """
+    Diagnostics for an XGBoost regression pipeline.
+
+    Unlike AI_Tests(), this function does not calculate OLS-only diagnostics
+    such as p-values, VIF, Cook's distance, leverage, AIC, or BIC. Instead it
+    evaluates the fitted tree model using predictions, residuals, error
+    patterns, and feature importance.
+
+    y_train and y_test must be on the same scale used to train the model.
+    In XGBoost.py, that scale is log1p(salary).
+    """
+    import numpy as np
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    from scipy import stats
+    from sklearn.metrics import (
+        mean_absolute_error,
+        mean_squared_error,
+        r2_score
+    )
+
+    y_train = np.asarray(y_train)
+    y_test = np.asarray(y_test)
+    predictions = np.asarray(pipeline.predict(X_test))
+
+    residuals = y_test - predictions
+    absolute_errors = np.abs(residuals)
+
+    log_r2 = r2_score(y_test, predictions)
+    log_mae = mean_absolute_error(y_test, predictions)
+    log_rmse = np.sqrt(mean_squared_error(y_test, predictions))
+
+    # Mean-only baseline on the training target scale
+    baseline_prediction = np.repeat(y_train.mean(), len(y_test))
+    baseline_mae = mean_absolute_error(y_test, baseline_prediction)
+    baseline_rmse = np.sqrt(
+        mean_squared_error(y_test, baseline_prediction)
+    )
+
+    mae_improvement = 100 * (1 - log_mae / baseline_mae)
+    rmse_improvement = 100 * (1 - log_rmse / baseline_rmse)
+
+    # Convert log1p predictions back to salary dollars.
+    actual_salary = np.expm1(y_test)
+    predicted_salary = np.expm1(predictions)
+    baseline_salary = np.expm1(baseline_prediction)
+
+    salary_r2 = r2_score(actual_salary, predicted_salary)
+    salary_mae = mean_absolute_error(actual_salary, predicted_salary)
+    salary_rmse = np.sqrt(
+        mean_squared_error(actual_salary, predicted_salary)
+    )
+    baseline_salary_mae = mean_absolute_error(
+        actual_salary,
+        baseline_salary
+    )
+    baseline_salary_rmse = np.sqrt(
+        mean_squared_error(actual_salary, baseline_salary)
+    )
+
+    percentage_errors = (
+        np.abs(actual_salary - predicted_salary) / actual_salary
+    ) * 100
+
+    mdape = np.median(percentage_errors)
+    within_50 = np.mean(percentage_errors <= 50) * 100
+
+    if PRINT:
+        print("\n========== XGBOOST DIAGNOSTICS ==========")
+        print("Training observations:", len(y_train))
+        print("Testing observations:", len(y_test))
+
+        print("\n--- Log Scale ---")
+        print(f"R-squared: {log_r2:.4f}")
+        print(f"Baseline MAE: {baseline_mae:.4f}")
+        print(f"Model MAE: {log_mae:.4f}")
+        print(f"MAE Improvement: {mae_improvement:.2f}%")
+        print(f"Baseline RMSE: {baseline_rmse:.4f}")
+        print(f"Model RMSE: {log_rmse:.4f}")
+        print(f"RMSE Improvement: {rmse_improvement:.2f}%")
+
+        print("\n--- Original Scale (USD) ---")
+        print(f"R-squared: {salary_r2:.4f}")
+        print(f"Baseline MAE: ${baseline_salary_mae:,.2f}")
+        print(f"Model MAE: ${salary_mae:,.2f}")
+        print(f"Baseline RMSE: ${baseline_salary_rmse:,.2f}")
+        print(f"Model RMSE: ${salary_rmse:,.2f}")
+        print(f"Median Absolute Percentage Error: {mdape:.2f}%")
+        print(f"Within 50%: {within_50:.2f}%")
+
+    diagnostics_df = pd.DataFrame({
+        "actual_log_salary": y_test,
+        "predicted_log_salary": predictions,
+        "residual": residuals,
+        "absolute_error": absolute_errors,
+        "actual_salary": actual_salary,
+        "predicted_salary": predicted_salary,
+        "percentage_error": percentage_errors
+    })
+
+    if test_index is not None:
+        diagnostics_df.index = test_index
+
+    if PRINT:
+        print("\n========== LARGEST ABSOLUTE ERRORS ==========")
+        print(
+            diagnostics_df
+            .sort_values("absolute_error", ascending=False)
+            .head(25)
+            .to_string()
+        )
+
+    # Feature importance from the fitted XGBoost estimator.
+    feature_importance_df = pd.DataFrame()
+    try:
+        preprocessor = pipeline.named_steps["preprocessor"]
+        xgb_model = pipeline.named_steps["model"]
+
+        feature_names = preprocessor.get_feature_names_out()
+        importances = xgb_model.feature_importances_
+
+        feature_importance_df = pd.DataFrame({
+            "feature": feature_names,
+            "importance": importances
+        }).sort_values(
+            "importance",
+            ascending=False
+        )
+
+        if PRINT:
+            print("\n========== TOP XGBOOST FEATURE IMPORTANCE ==========")
+            print(feature_importance_df.head(25).to_string(index=False))
+    except Exception as error:
+        print("Could not calculate XGBoost feature importance:", error)
+
+    if PLOT:
+        fig, axes = plt.subplots(2, 2, figsize=(14, 11))
+
+        axes[0, 0].scatter(
+            predictions,
+            residuals,
+            alpha=0.35
+        )
+        axes[0, 0].axhline(0, color="black", linestyle="--")
+        axes[0, 0].set_title("XGBoost Residuals vs Predicted Values")
+        axes[0, 0].set_xlabel("Predicted log salary")
+        axes[0, 0].set_ylabel("Residual")
+
+        stats.probplot(
+            residuals,
+            dist="norm",
+            plot=axes[0, 1]
+        )
+        axes[0, 1].set_title("XGBoost Residual Q-Q Plot")
+
+        axes[1, 0].scatter(
+            predictions,
+            np.sqrt(absolute_errors),
+            alpha=0.35
+        )
+        axes[1, 0].set_title("XGBoost Scale-Location Plot")
+        axes[1, 0].set_xlabel("Predicted log salary")
+        axes[1, 0].set_ylabel("Square root of absolute error")
+
+        axes[1, 1].scatter(
+            actual_salary,
+            predicted_salary,
+            alpha=0.35
+        )
+        minimum = min(actual_salary.min(), predicted_salary.min())
+        maximum = max(actual_salary.max(), predicted_salary.max())
+        axes[1, 1].plot(
+            [minimum, maximum],
+            [minimum, maximum],
+            color="red",
+            linestyle="--"
+        )
+        axes[1, 1].set_title("Actual Salary vs Predicted Salary")
+        axes[1, 1].set_xlabel("Actual salary")
+        axes[1, 1].set_ylabel("Predicted salary")
+
+        plt.tight_layout()
+
+        if save_prefix is not None:
+            plt.savefig(f"{save_prefix}_xgboost_diagnostics.png", dpi=200)
+        else:
+            plt.show()
+
+    if save_prefix is not None:
+        diagnostics_df.to_csv(
+            f"{save_prefix}_xgboost_observation_diagnostics.csv"
+        )
+        feature_importance_df.to_csv(
+            f"{save_prefix}_xgboost_feature_importance.csv",
+            index=False
+        )
+
+    return {
+        "predictions": predictions,
+        "diagnostics": diagnostics_df,
+        "feature_importance": feature_importance_df,
+        "R2_log": log_r2,
+        "MAE_log": log_mae,
+        "RMSE_log": log_rmse,
+        "R2": salary_r2,
+        "MAE": salary_mae,
+        "RMSE": salary_rmse,
+        "baseline_MAE_log": baseline_mae,
+        "baseline_RMSE_log": baseline_rmse,
+        "baseline_MAE": baseline_salary_mae,
+        "baseline_RMSE": baseline_salary_rmse,
+        "median_absolute_percentage_error": mdape,
+        "within_50_percent": within_50
+    }

@@ -140,3 +140,21 @@ print("Salary MAE:",
           actual_salary,
           predicted_salary
       ))
+
+
+from pathlib import Path
+
+output_dir = Path("Created/output")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+xgb_results = cy.XGBoost_Tests(
+    pipeline=pipeline,
+    X_train=X_train,
+    y_train=y_train,
+    X_test=X_test,
+    y_test=y_test,
+    test_index=test.index,
+    PRINT=True,
+    PLOT=True,
+    save_prefix=str(output_dir / "xgboost")
+)
