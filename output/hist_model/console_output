@@ -1,0 +1,10 @@
+Test R²:  0.402817900953671
+Test MAE:  0.32521674578128557
+Test RMSE:  0.4270165546928468
+WorkExp     0.255831
+DevType     0.252173
+OrgSize     0.118978
+EdLevel     0.050108
+Age         0.013817
+AISelect    0.013204
+Year        0.000000
